@@ -5,9 +5,18 @@
 
 const root = document.documentElement;
 
+// localStorage อาจโดนบล็อกในบางเบราว์เซอร์ (โหมดส่วนตัว/บล็อกคุกกี้) — ห่อ try/catch
+// ไว้ให้เว็บยังทำงานได้ปกติ แค่ไม่จำค่าที่เลือก
+function storageGet(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function storageSet(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) {}
+}
+
 // ---------- ธีม (มืด/สว่าง) ----------
 const themeBtn = document.getElementById("theme-toggle");
-const savedTheme = localStorage.getItem("theme");
+const savedTheme = storageGet("theme");
 if (savedTheme) root.dataset.theme = savedTheme;
 
 function paintThemeBtn() {
@@ -17,13 +26,13 @@ paintThemeBtn();
 
 themeBtn.addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-  localStorage.setItem("theme", root.dataset.theme);
+  storageSet("theme", root.dataset.theme);
   paintThemeBtn();
 });
 
 // ---------- ภาษา (ไทย/อังกฤษ) ----------
 const langBtn = document.getElementById("lang-toggle");
-const savedLang = localStorage.getItem("lang");
+const savedLang = storageGet("lang");
 if (savedLang) root.lang = savedLang;
 
 function paintLangBtn() {
@@ -33,7 +42,7 @@ paintLangBtn();
 
 langBtn.addEventListener("click", () => {
   root.lang = root.lang === "th" ? "en" : "th";
-  localStorage.setItem("lang", root.lang);
+  storageSet("lang", root.lang);
   paintLangBtn();
   restartTyping();
 });
@@ -66,9 +75,17 @@ function typeLoop(words, wordIdx = 0, charIdx = 0, deleting = false) {
   typeTimer = setTimeout(() => typeLoop(words, wordIdx, charIdx, deleting), delay);
 }
 
+// ถ้าผู้ชมตั้งค่า "ลดการเคลื่อนไหว" ไว้ ให้โชว์คำแรกนิ่งๆ แทนการพิมพ์วน
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function restartTyping() {
   clearTimeout(typeTimer);
-  typeLoop(ROLES[root.lang] || ROLES.th);
+  const words = ROLES[root.lang] || ROLES.th;
+  if (reducedMotion) {
+    typedEl.textContent = words[0];
+    return;
+  }
+  typeLoop(words);
 }
 restartTyping();
 
@@ -92,11 +109,13 @@ const navLinks = document.getElementById("nav-links");
 burger.addEventListener("click", () => {
   burger.classList.toggle("open");
   navLinks.classList.toggle("open");
+  burger.setAttribute("aria-expanded", navLinks.classList.contains("open"));
 });
 navLinks.querySelectorAll("a").forEach((a) =>
   a.addEventListener("click", () => {
     burger.classList.remove("open");
     navLinks.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
   })
 );
 

@@ -10,10 +10,22 @@
   <meta property="og:description" content="ผลงานและประสบการณ์ด้านการพัฒนาซอฟต์แวร์" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
 
+  <!-- ใช้ธีม/ภาษาที่ผู้ชมเคยเลือกไว้ ตั้งแต่ก่อนหน้าเว็บวาดครั้งแรก (กันหน้ากะพริบ) -->
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+      var savedLang = localStorage.getItem("lang");
+      if (savedLang) document.documentElement.lang = savedLang;
+    } catch (e) {}
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <!-- ✏️ ถ้าแก้ style.css/script.js แล้วเว็บไม่เปลี่ยน ให้ขยับเลข ?v= ขึ้นทีละหนึ่ง -->
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -35,7 +47,7 @@
       <div class="nav-actions">
         <button id="lang-toggle" class="chip-btn" aria-label="Switch language">EN</button>
         <button id="theme-toggle" class="chip-btn" aria-label="Switch theme">☀️</button>
-        <button id="hamburger" class="hamburger" aria-label="Menu">
+        <button id="hamburger" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -320,23 +332,27 @@
           </p>
         </div>
 
+        <!-- ✏️ อยากเพิ่มรายการในไทม์ไลน์ ให้ก๊อปบล็อกด้านล่างนี้ไปวางนอกคอมเมนต์ แล้วแก้ข้อความ
+             (ตอนนี้ซ่อนไว้ก่อน จะได้ไม่โชว์ข้อความตัวอย่างให้คนอื่นเห็น)
+
         <div class="t-item reveal">
           <div class="t-date">20XX</div>
-          <h3><span class="th">✏️ กิจกรรม / รางวัล / การแข่งขัน</span><span class="en">✏️ Activity / award / competition</span></h3>
-          <div class="t-org"><span class="th">ใส่ชื่อหน่วยงานหรือโรงเรียน</span><span class="en">Organization or school name</span></div>
+          <h3><span class="th">ชื่อกิจกรรม / รางวัล / การแข่งขัน</span><span class="en">Activity / award / competition</span></h3>
+          <div class="t-org"><span class="th">ชื่อหน่วยงานหรือโรงเรียน</span><span class="en">Organization or school name</span></div>
           <p>
             <span class="th">เล่าสั้นๆ ว่าคุณทำอะไร ได้เรียนรู้อะไร หรือได้รางวัลอะไร</span>
             <span class="en">Briefly describe what you did, learned, or achieved.</span>
           </p>
         </div>
 
+        -->
         <div class="t-item reveal">
-          <div class="t-date">20XX</div>
-          <h3><span class="th">✏️ เริ่มเรียนที่โรงเรียน…</span><span class="en">✏️ Started studying at…</span></h3>
-          <div class="t-org"><span class="th">ชื่อโรงเรียนของคุณ</span><span class="en">Your school name</span></div>
+          <div class="t-date">2023 – <span class="th">ปัจจุบัน</span><span class="en">present</span></div>
+          <h3><span class="th">มัธยมศึกษาตอนปลาย</span><span class="en">High school</span></h3>
+          <div class="t-org"><span class="th">✏️ ใส่ชื่อโรงเรียนของคุณใน index.html</span><span class="en">✏️ Add your school name in index.html</span></div>
           <p>
-            <span class="th">แผนการเรียน กิจกรรมเด่น หรือผลการเรียน</span>
-            <span class="en">Study track, key activities, or academic results.</span>
+            <span class="th">สายวิทย์-คณิต สนใจด้านคอมพิวเตอร์และเทคโนโลยีเป็นพิเศษ</span>
+            <span class="en">Science-Math track, with a special interest in computing and technology.</span>
           </p>
         </div>
       </div>
@@ -377,6 +393,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
